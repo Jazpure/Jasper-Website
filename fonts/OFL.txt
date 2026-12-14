@@ -8,17 +8,8 @@ The full license text follows the copyright notices.
 COPYRIGHT NOTICES
 ----------------------------------------------------------------------
 
-Monsieur La Doulaise
-    Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com),
-
 UnifrakturMaguntia
     Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturMaguntia.
-
-Cormorant Garamond
-    Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
-
-Courier Prime
-    Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
 
 ----------------------------------------------------------------------
 SIL OPEN FONT LICENSE VERSION 1.1

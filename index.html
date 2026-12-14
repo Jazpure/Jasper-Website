@@ -1,118 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jasper Curtis</title>
+<meta name="description" content="Jasper Curtis: branding and design, photo, fabrication.">
 <link rel="icon" href="images/cow-logo.png">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html, body {
-    height: 100%;
-    overflow: hidden;
-    background: #14100f;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-
-  /* ── Full-bleed portrait (grid is baked into the image) ── */
-  .bg {
-    position: fixed;
-    inset: 0;
-  }
-  .bg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* Figma sits the 1492×1024 portrait flush to the right edge of the
-       1440 frame (offset −52), so the crop is taken off the left. */
-    object-position: 100% 50%;
-    display: block;
-  }
-
-  /* ── Wordmark + nav ──
-     Positions are percentages of the 1440×1024 Figma frame so the
-     composition holds as the viewport changes. */
-  .wordmark {
-    position: fixed;
-    top: 8.2%;    /* 84 / 1024 */
-    left: 4.17%;  /* 60 / 1440 */
-    font-size: clamp(28px, 4.44vw, 72px);
-    font-weight: 400;
-    color: #69d9ff;
-    -webkit-text-stroke: 1.5px #f985da;
-    text-decoration: none;
-    z-index: 10;
-  }
-
-  nav {
-    position: fixed;
-    top: 15.53%;   /* 159 / 1024 */
-    left: 69.31%;  /* 998 / 1440 */
-    display: flex;
-    gap: clamp(24px, 6.9vw, 100px);
-    z-index: 10;
-  }
-  nav a, nav span {
-    font-size: clamp(18px, 2.78vw, 45px);
-    font-weight: 700;
-    color: #96e5ff;
-    text-decoration: none;
-  }
-  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  nav a:focus-visible, .wordmark:focus-visible {
-    outline: 2px solid #a7c9f1;
-    outline-offset: 4px;
-  }
-
-  /* ── Mobile portrait: rotate the image 90° to fill the screen ── */
-  @media (orientation: portrait) and (max-width: 900px) {
-    .bg {
-      width: 100vh;
-      height: 100vw;
-      transform: rotate(90deg) translateY(-100%);
-      transform-origin: top left;
-    }
-    .bg img { object-position: 50% 70%; }
-
-    /* iPhone frame: wordmark is 24px Bold and the same blue as the nav */
-    .wordmark {
-      top: 12px;
-      left: 12px;
-      font-size: 24px;
-      font-weight: 700;
-      color: #96e5ff;
-      -webkit-text-stroke-width: 1px;
-    }
-    nav {
-      top: 58px;
-      left: 46.7%;   /* 182 / 390 */
-      right: auto;
-      gap: 34px;
-    }
-    /* Original cyan fill, with the wordmark's pink outline for definition
-       against the bright part of the photo. Desktop is unchanged. */
-    nav a, nav span {
-      font-size: 24px;
-      padding: 8px 4px;
-      margin: -8px -4px;
-      -webkit-text-stroke: 1px #f985da;
-    }
-  }
-</style>
+<link rel="stylesheet" href="css/style.css?v=5dbed177">
 </head>
-<body>
+<body class="home">
 
-  <div class="bg">
-    <img src="images/home.jpg" alt="Portrait with cyan grid overlay">
+<nav class="nav" aria-label="Main">
+  <a class="nav-name" href="index.html" aria-label="Jasper Curtis, home" aria-current="page"><span class="name" aria-hidden="true"><span class="nl nl--d" style="--c:var(--ink-blue);--dy:0em;--r:-1deg;--g:0"></span><span class="nl" style="--c:var(--ink-red);--dy:-0.015em;--r:0deg">a</span><span class="nl nl--d" style="--c:var(--ink-yellow);--dy:0.012em;--r:-1.5deg;--g:1"></span><span class="nl" style="--c:var(--ink-blue);--dy:0em;--r:0deg">p</span><span class="nl nl--d" style="--c:var(--ink-red);--dy:-0.02em;--r:1deg;--g:2"></span><span class="nl nl--d" style="--c:var(--ink-blue);--dy:0em;--r:0deg;--g:4"></span><span class="nl nl--sp"></span><span class="nl" style="--c:var(--ink-red);--dy:0em;--r:-1deg">c</span><span class="nl nl--d" style="--c:var(--ink-yellow);--dy:0.015em;--r:0deg;--g:3"></span><span class="nl" style="--c:var(--ink-blue);--dy:-0.01em;--r:1deg">r</span><span class="nl nl--d" style="--c:var(--ink-red);--dy:0em;--r:1.5deg;--g:5"></span><span class="nl" style="--c:var(--ink-blue);--dy:-0.015em;--r:0deg">i</span><span class="nl nl--d" style="--c:var(--ink-yellow);--dy:0.01em;--r:-1deg;--g:1"></span></span></a>
+  <details class="nav-work">
+    <summary class="nav-work-toggle">work<span class="nav-work-sign" aria-hidden="true"></span></summary>
+    <div class="nav-work-body">
+      <div class="nav-group" style="--i:0">
+        <a class="nav-head" href="branding.html">branding and design</a>
+        <ol class="nav-list">
+          <li style="--dx:10px;--r:-5deg;--n:26px;--i:1"><a href="https://jazpure.github.io/my-map/#text" data-project="my-map" target="_blank" rel="noopener"><span class="num">1</span><span class="label">my map</span></a></li>
+          <li style="--dx:3px;--r:-2deg;--n:18px;--i:2"><a href="https://glyphics.jasper-curtis.com/" data-project="glyphics" target="_blank" rel="noopener"><span class="num">2</span><span class="label">glyphics</span></a></li>
+          <li style="--dx:15px;--r:1deg;--n:24px;--i:3"><a href="underberg.html" data-project="underberg"><span class="num">3</span><span class="label">underberg</span></a></li>
+        </ol>
+      </div>
+      <div class="nav-group" style="--i:4">
+        <a class="nav-head" href="photo.html">photo</a>
+        <ol class="nav-list">
+          <li style="--dx:6px;--r:-5deg;--n:16px;--i:5"><a href="photo.html#flowers" data-project="flowers"><span class="num">4</span><span class="label">flowers</span></a></li>
+          <li style="--dx:18px;--r:2deg;--n:22px;--i:6"><a href="photo.html#targets" data-project="target-series"><span class="num">5</span><span class="label">target series</span></a></li>
+          <li style="--dx:1px;--r:-3deg;--n:26px;--i:7"><a href="photo.html#portraits" data-project="portraits"><span class="num">6</span><span class="label">portraits</span></a></li>
+          <li style="--dx:12px;--r:-3deg;--n:18px;--i:8"><a href="photo.html#broken-bone" data-project="broken-bone"><span class="num">7</span><span class="label">find the broken bone</span></a></li>
+        </ol>
+      </div>
+      <div class="nav-group" style="--i:9">
+        <a class="nav-head" href="fabrication.html">fabrication</a>
+        <ol class="nav-list">
+          <li style="--dx:8px;--r:3deg;--n:20px;--i:10"><a href="fabrication.html#kat-howard" data-project="kat-howard"><span class="num">8</span><span class="label">kat howard</span></a></li>
+          <li style="--dx:0px;--r:-3deg;--n:26px;--i:11"><a href="fabrication.html#mel-kendrick" data-project="mel-kendrick"><span class="num">9</span><span class="label">mel kendrick</span></a></li>
+          <li style="--dx:16px;--r:-1deg;--n:16px;--i:12"><a href="fabrication.html#nick-cave" data-project="nick-cave"><span class="num">10</span><span class="label">nick cave</span></a></li>
+          <li style="--dx:5px;--r:-3deg;--n:22px;--i:13"><a href="fabrication.html#christopher-wool" data-project="christopher-wool"><span class="num">11</span><span class="label">christopher wool</span></a></li>
+        </ol>
+      </div>
+      <a class="nav-all" href="work.html" style="--i:14">all work &rarr;</a>
+    </div>
+  </details>
+  <script>if (matchMedia("(max-width: 760px)").matches) document.currentScript.previousElementSibling.open = false;</script>
+  <div class="nav-foot">
+    <a href="contact.html">contact</a>
+    <p class="nav-copy"><span class="copy-mark">&copy;</span>2026 jasper curtis</p>
   </div>
+</nav>
 
-  <a class="wordmark" href="index.html">Jasper Curtis.com</a>
+<main class="stage">
+  <video class="stage-bg" poster="images/bg-poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true">
+    <source src="video/cosmic-web-background.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"'>
+    <source src="video/cosmic-web-background.mp4" type='video/mp4; codecs="avc1.64002A"'>
+  </video>
+  <a class="project" href="https://jazpure.github.io/my-map/#text" data-project="my-map" aria-label="my map" target="_blank" rel="noopener">
+    <span class="tag" aria-hidden="true" data-text="1 my map ↗" style="--x:42.7874%;--y:5.9975%"><span class="tag-num">1</span> my map ↗</span>
+    <figure class="frame" style="--x:42.7874%;--y:5.9975%;--w:50.5859%;--h:17.1921%;--ar:1.4348">
+      <img src="images/my-map.jpg" alt="My Map: typewriter letters scattered over a line map of Manhattan and Brooklyn" style="--ix:-0.8679%;--iy:0.1826%;--iw:119.1281%;--ih:100.574%" loading="eager">
+    </figure>
+  </a>
+  <a class="project project--group" href="photo.html#targets" data-project="target-series" aria-label="target series">
+    <span class="tag" aria-hidden="true" data-text="5 target series" style="--x:42.7874%;--y:24.211%"><span class="tag-num">5</span> target series</span>
+    <figure class="frame" style="--x:42.7874%;--y:24.211%;--w:16.2706%;--h:14.2627%;--ar:0.5563">
+      <img src="images/cyan-1.jpg" alt="Cyanotype: masked figure on a shooting target" style="--ix:-18.9374%;--iy:-0.5186%;--iw:137.8747%;--ih:101.0371%" loading="eager">
+    </figure>
+    <figure class="frame" style="--x:60.2833%;--y:24.211%;--w:16.2706%;--h:14.2627%;--ar:0.5563">
+      <img src="images/cyan-2.jpg" alt="Cyanotype: figure with camera behind a bullseye" style="--ix:-138.8272%;--iy:-95.2318%;--iw:422.4403%;--ih:311.0024%" loading="eager">
+    </figure>
+    <figure class="frame" style="--x:77.7793%;--y:24.211%;--w:15.5941%;--h:14.2627%;--ar:0.5331">
+      <img src="images/cyan-5.jpg" alt="Cyanotype: upward gaze with a bullseye at the throat" style="--ix:-131.2613%;--iy:-67.4303%;--iw:280.108%;--ih:233.1952%" loading="eager">
+    </figure>
+  </a>
+  <a class="project" href="fabrication.html#kat-howard" data-project="kat-howard" aria-label="kat howard">
+    <span class="tag" aria-hidden="true" data-text="8 kat howard" style="--x:42.7874%;--y:39.7946%"><span class="tag-num">8</span> kat howard</span>
+    <figure class="frame" style="--x:42.7874%;--y:39.7946%;--w:50.5859%;--h:17.3067%;--ar:1.4253">
+      <img src="images/kat-1.jpg" alt="Kat Howard: two large clustered forms in a white gallery" style="--ix:-6.6698%;--iy:-0.2751%;--iw:115.041%;--ih:101.8766%" loading="eager">
+    </figure>
+  </a>
+  <a class="project" href="https://glyphics.jasper-curtis.com/" data-project="glyphics" aria-label="glyphics" target="_blank" rel="noopener">
+    <span class="tag" aria-hidden="true" data-text="2 glyphics ↗" style="--x:42.7874%;--y:58.2452%"><span class="tag-num">2</span> glyphics ↗</span>
+    <figure class="frame" style="--x:42.7874%;--y:58.2452%;--w:50.5859%;--h:17.3067%;--ar:1.4253">
+      <img src="images/glyphics.jpg" alt="Glyphics: a grid of colourful geometric glyphs" style="--ix:-12.3276%;--iy:-4.9448%;--iw:129.6723%;--ih:109.8897%" loading="lazy">
+    </figure>
+  </a>
+  <a class="project" href="photo.html#portraits" data-project="portraits" aria-label="portraits">
+    <span class="tag" aria-hidden="true" data-text="6 portraits" style="--x:42.7874%;--y:76.6959%"><span class="tag-num">6</span> portraits</span>
+    <figure class="frame" style="--x:42.7874%;--y:76.6959%;--w:50.5859%;--h:17.3067%;--ar:1.4253">
+      <img src="images/dylan.jpg" alt="Shirtless figure crouching with a spade in tall roadside grass, bicycle leaning against a signpost" style="--ix:-1.6899%;--iy:0.2624%;--iw:104.7172%;--ih:99.4753%" loading="lazy">
+    </figure>
+  </a>
+</main>
 
-  <nav>
-    <a href="work.html">Work</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-
+<script src="js/main.js?v=26c4705a"></script>
 </body>
 </html>

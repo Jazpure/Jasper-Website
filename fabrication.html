@@ -1,183 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabrication — Jasper Curtis</title>
+<meta name="description" content="fabrication work by Jasper Curtis.">
 <link rel="icon" href="images/cow-logo.png">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    /* Shared spacing scale — see fabrication-projects.html, photo.html */
-    --gutter: 4.6vw;
-    --stroke: #3c0a92;
-  }
-
-  html, body {
-    height: 100%;
-    overflow: hidden;
-    background: #14100f;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-
-  /* ── Full-bleed shop photo ── */
-  .bg {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-  }
-  /* Reproduces the Figma crop exactly: in a 1440×1024 frame the photo is
-     drawn 2344px wide (162.8%) at offset −452/−230, i.e. anchored on the
-     point 50% across and 42.2% down the image. */
-  .bg img {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 162.8%;
-    height: auto;
-    transform: translate(-50%, -42.2%);
-    display: block;
-  }
-  /* Portrait/narrow: drive the same anchor off height so it still covers */
-  @media (max-aspect-ratio: 5 / 6) {
-    .bg img { width: auto; height: 122%; }
-  }
-
-  /* ── Title + section links ── */
-  .hero {
-    position: relative;
-    z-index: 5;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 4.7vh var(--gutter) 6vh;
-  }
-
-  h1 {
-    font-size: clamp(38px, 6.7vw, 96px);
-    font-weight: 700;
-    line-height: 1.05;
-    color: #fdf8f8;
-    -webkit-text-stroke: 2px var(--stroke);
-    letter-spacing: -0.01em;
-  }
-
-  .sections {
-    margin-top: clamp(40px, 12vh, 130px);
-    display: flex;
-    flex-direction: column;
-    gap: clamp(28px, 8.2vh, 84px);
-    align-items: flex-start;
-    padding-left: 1.5vw;
-  }
-  .sections a {
-    font-size: clamp(22px, 3.5vw, 50px);
-    font-weight: 700;
-    line-height: 1.1;
-    color: #fffdfd;
-    -webkit-text-stroke: 1.5px var(--stroke);
-    text-decoration: none;
-  }
-  .sections a:hover {
-    text-decoration: underline;
-    text-underline-offset: 6px;
-    text-decoration-thickness: 3px;
-  }
-  .sections a:focus-visible {
-    outline: 2px solid #fffdfd;
-    outline-offset: 6px;
-  }
-
-  /* ── Cow head = home button, floats top-right ── */
-  /* Adaptive logo: white artwork + difference blending inverts it against
-     whatever sits behind, per pixel. Black over the white/off-white page,
-     white over dark imagery or type, recomputed live while scrolling. */
-  .home-cow {
-    mix-blend-mode: difference;
-    position: fixed;
-    top: 28px;
-    right: 32px;
-    z-index: 10;
-    display: block;
-  }
-  .home-cow img {
-    width: 50px;
-    height: auto;
-    display: block;
-  }
-  /* Where supported, threshold the backdrop inside the cow silhouette instead
-     of inverting it: gives true black/white rather than a complementary tint
-     over saturated colour. Falls back to the difference blend above. */
-  @supports ((backdrop-filter: invert(1)) or (-webkit-backdrop-filter: invert(1))) and (mask-image: url(x.png)) {
-    .home-cow { mix-blend-mode: normal; }
-    .home-cow img { visibility: hidden; }
-    .home-cow::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      -webkit-backdrop-filter: grayscale(1) contrast(2000%) invert(1);
-      backdrop-filter: grayscale(1) contrast(2000%) invert(1);
-      -webkit-mask: url(images/cow-logo-white.png) center / contain no-repeat;
-      mask: url(images/cow-logo-white.png) center / contain no-repeat;
-    }
-  }
-  .home-cow:hover,
-  .home-cow.tapped { transform: rotate(-8deg); }
-  .home-cow:focus-visible { outline: 2px solid #fffdfd; outline-offset: 4px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .home-cow { transition: transform 0.2s ease; }
-  }
-
-  @media (max-width: 700px) {
-    .hero { padding: 24px 24px 40px; }
-    /* keep the title clear of the floating cow head */
-    h1 { -webkit-text-stroke-width: 1.2px; padding-right: 52px; }
-    .sections a { -webkit-text-stroke-width: 1px; }
-    .sections { padding-left: 0; }
-    .home-cow { top: 22px; right: 20px; }
-    .home-cow img { width: 34px; }
-  }
-</style>
+<link rel="stylesheet" href="css/style.css?v=5dbed177">
 </head>
-<body>
+<body class="inner">
+  <video class="stage-bg page-bg" poster="images/bg-poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true">
+    <source src="video/cosmic-web-background.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"'>
+    <source src="video/cosmic-web-background.mp4" type='video/mp4; codecs="avc1.64002A"'>
+  </video>
 
-  <div class="bg">
-    <img src="images/fab-hero.jpg" alt="Bent copper and steel tubing laid out across a fabrication shop floor">
+<nav class="nav" aria-label="Main">
+  <a class="nav-name" href="index.html" aria-label="Jasper Curtis, home"><span class="name" aria-hidden="true"><span class="nl nl--d" style="--c:var(--ink-blue);--dy:0em;--r:-1deg;--g:0"></span><span class="nl" style="--c:var(--ink-red);--dy:-0.015em;--r:0deg">a</span><span class="nl nl--d" style="--c:var(--ink-yellow);--dy:0.012em;--r:-1.5deg;--g:1"></span><span class="nl" style="--c:var(--ink-blue);--dy:0em;--r:0deg">p</span><span class="nl nl--d" style="--c:var(--ink-red);--dy:-0.02em;--r:1deg;--g:2"></span><span class="nl nl--d" style="--c:var(--ink-blue);--dy:0em;--r:0deg;--g:4"></span><span class="nl nl--sp"></span><span class="nl" style="--c:var(--ink-red);--dy:0em;--r:-1deg">c</span><span class="nl nl--d" style="--c:var(--ink-yellow);--dy:0.015em;--r:0deg;--g:3"></span><span class="nl" style="--c:var(--ink-blue);--dy:-0.01em;--r:1deg">r</span><span class="nl nl--d" style="--c:var(--ink-red);--dy:0em;--r:1.5deg;--g:5"></span><span class="nl" style="--c:var(--ink-blue);--dy:-0.015em;--r:0deg">i</span><span class="nl nl--d" style="--c:var(--ink-yellow);--dy:0.01em;--r:-1deg;--g:1"></span></span></a>
+  <details class="nav-work" open>
+    <summary class="nav-work-toggle">work<span class="nav-work-sign" aria-hidden="true"></span></summary>
+    <div class="nav-work-body">
+      <div class="nav-group" style="--i:0">
+        <a class="nav-head" href="branding.html">branding and design</a>
+        <ol class="nav-list">
+          <li style="--dx:10px;--r:-5deg;--n:26px;--i:1"><a href="https://jazpure.github.io/my-map/#text" data-project="my-map" target="_blank" rel="noopener"><span class="num">1</span><span class="label">my map</span></a></li>
+          <li style="--dx:3px;--r:-2deg;--n:18px;--i:2"><a href="https://glyphics.jasper-curtis.com/" data-project="glyphics" target="_blank" rel="noopener"><span class="num">2</span><span class="label">glyphics</span></a></li>
+          <li style="--dx:15px;--r:1deg;--n:24px;--i:3"><a href="underberg.html" data-project="underberg"><span class="num">3</span><span class="label">underberg</span></a></li>
+        </ol>
+      </div>
+      <div class="nav-group" style="--i:4">
+        <a class="nav-head" href="photo.html">photo</a>
+        <ol class="nav-list">
+          <li style="--dx:6px;--r:-5deg;--n:16px;--i:5"><a href="photo.html#flowers" data-project="flowers"><span class="num">4</span><span class="label">flowers</span></a></li>
+          <li style="--dx:18px;--r:2deg;--n:22px;--i:6"><a href="photo.html#targets" data-project="target-series"><span class="num">5</span><span class="label">target series</span></a></li>
+          <li style="--dx:1px;--r:-3deg;--n:26px;--i:7"><a href="photo.html#portraits" data-project="portraits"><span class="num">6</span><span class="label">portraits</span></a></li>
+          <li style="--dx:12px;--r:-3deg;--n:18px;--i:8"><a href="photo.html#broken-bone" data-project="broken-bone"><span class="num">7</span><span class="label">find the broken bone</span></a></li>
+        </ol>
+      </div>
+      <div class="nav-group" style="--i:9">
+        <a class="nav-head is-section" href="fabrication.html" aria-current="page">fabrication</a>
+        <ol class="nav-list">
+          <li style="--dx:8px;--r:3deg;--n:20px;--i:10"><a href="fabrication.html#kat-howard" data-project="kat-howard"><span class="num">8</span><span class="label">kat howard</span></a></li>
+          <li style="--dx:0px;--r:-3deg;--n:26px;--i:11"><a href="fabrication.html#mel-kendrick" data-project="mel-kendrick"><span class="num">9</span><span class="label">mel kendrick</span></a></li>
+          <li style="--dx:16px;--r:-1deg;--n:16px;--i:12"><a href="fabrication.html#nick-cave" data-project="nick-cave"><span class="num">10</span><span class="label">nick cave</span></a></li>
+          <li style="--dx:5px;--r:-3deg;--n:22px;--i:13"><a href="fabrication.html#christopher-wool" data-project="christopher-wool"><span class="num">11</span><span class="label">christopher wool</span></a></li>
+        </ol>
+      </div>
+      <a class="nav-all" href="work.html" style="--i:14">all work &rarr;</a>
+    </div>
+  </details>
+  <script>if (matchMedia("(max-width: 760px)").matches) document.currentScript.previousElementSibling.open = false;</script>
+  <div class="nav-foot">
+    <a href="contact.html">contact</a>
+    <p class="nav-copy"><span class="copy-mark">&copy;</span>2026 jasper curtis</p>
   </div>
+</nav>
 
-  <div class="hero">
-    <h1>Fabrication work</h1>
-
-    <nav class="sections">
-      <a href="fabrication-projects.html#kat-howard">Kat Howard</a>
-      <a href="fabrication-projects.html#mel-kendrick">Mel Kendrick</a>
-      <a href="fabrication-projects.html#nick-cave">Nick Cave</a>
-      <a href="fabrication-projects.html#christopher-wool">Christopher Wool</a>
-    </nav>
+<main class="content">
+  <h1 class="page-title">fabrication</h1>
+  <div class="opener">
+    <figure class="shot" style="--a:1.3333">
+      <a class="shot-frame" href="images/fab-hero.jpg" data-lightbox data-caption=""><img src="images/fab-hero.jpg" alt="Bent copper and steel tubing laid out across a fabrication shop floor" width="1600" height="1200" loading="eager" decoding="async"></a>
+    </figure>
+    <div class="opener-index">
+      <p class="opener-label">projects:</p>
+      <ol>
+        <li><a href="#kat-howard"><span class="num">8</span>kat howard</a></li>
+        <li><a href="#mel-kendrick"><span class="num">9</span>mel kendrick</a></li>
+        <li><a href="#nick-cave"><span class="num">10</span>nick cave</a></li>
+        <li><a href="#christopher-wool"><span class="num">11</span>christopher wool</a></li>
+      </ol>
+    </div>
   </div>
+  <div class="page-intro"><p>As a creator I’m glad to have a background in fabrication. For much of my professional life I have worked to make the ideas of others corporeal. I now understand that the bridge between thought and reality is the space in which an idea gains an agency of its own. In other words the concessions made in the pursuit of original intention leads to some of the most beautiful and genuine aspects of a piece.</p><p>As I move towards creating my own work I hope to embrace constraints as a creative scaffold letting ideas breath in their most effective context.</p></div>
+  <section class="work" id="kat-howard" data-spy="kat-howard" aria-labelledby="h-kat-howard">
+    <h2 class="work-head" id="h-kat-howard" style="--r:3deg"><span class="num">8</span><span class="label">kat howard</span></h2>
+    <div class="gallery">
+    <div class="row">
+      <figure class="shot" style="--a:1.6094">
+        <a class="shot-frame" href="images/kat-1.jpg" data-lightbox data-caption=""><img src="images/kat-1.jpg" alt="Gallery installation: a large suspended cluster of ceramic vessel forms, with a second mound resting on the floor" width="1500" height="932" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    <div class="row">
+      <figure class="shot" style="--a:1.7153">
+        <a class="shot-frame" href="images/kat-2.jpg" data-lightbox data-caption=""><img src="images/kat-2.jpg" alt="Wider view of the installation across the gallery floor" width="1000" height="583" loading="lazy" decoding="async"></a>
+      </figure>
+      <figure class="shot" style="--a:0.7496">
+        <a class="shot-frame" href="images/kat-3.jpg" data-lightbox data-caption=""><img src="images/kat-3.jpg" alt="Detail of the clustered forms, hollow vessels packed mouth-outward" width="1000" height="1334" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    </div>
+    <div class="work-text"><p>Working on Kat Howard’s show, <a href="https://carvalhonewyork.com/kat-howard-in-place-of-no" target="_blank" rel="noopener">In Place No, My Mouth Leaks Honey</a>, at <a href="https://carvalhonewyork.com/" target="_blank" rel="noopener">Carvalho</a>, I moved further into production rather than fabrication alone. My background in events prepared me to take on the administrative work required to actually get a show off the ground. Building the pieces and their armatures flowed naturally into questions of where they would sit in space, how an audience would move through them, and, further behind the scenes, how they would be transported and how the gallery’s expectations would be managed. Kat trusted my judgment at points in every stage of the process, and expanding into the whole experience of a show was a way of working I genuinely felt more comfortable with than focusing on just one aspect alone.</p></div>
+  </section>
+  <section class="work" id="mel-kendrick" data-spy="mel-kendrick" aria-labelledby="h-mel-kendrick">
+    <h2 class="work-head" id="h-mel-kendrick" style="--r:-3deg"><span class="num">9</span><span class="label">mel kendrick</span></h2>
+    <div class="gallery">
+    <div class="row">
+      <figure class="shot" style="--a:0.6713">
+        <a class="shot-frame" href="images/mel-1.jpg" data-lightbox data-caption=""><img src="images/mel-1.jpg" alt="Carved and painted wood sculpture on a yellow pedestal" width="1074" height="1600" loading="lazy" decoding="async"></a>
+      </figure>
+      <figure class="shot" style="--a:0.9500">
+        <a class="shot-frame" href="images/mel-2.jpg" data-lightbox data-caption=""><img src="images/mel-2.jpg" alt="Wall-mounted relief in yellow, red and blue" width="1520" height="1600" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    <div class="row">
+      <figure class="shot" style="--a:0.9337">
+        <a class="shot-frame" href="images/mel-3.jpg" data-lightbox data-caption=""><img src="images/mel-3.jpg" alt="Cut and stacked wood forms against a white wall" width="1494" height="1600" loading="lazy" decoding="async"></a>
+      </figure>
+      <figure class="shot" style="--a:0.7063">
+        <a class="shot-frame" href="images/mel-4.jpg" data-lightbox data-caption=""><img src="images/mel-4.jpg" alt="Faceted black sculpture stacked on a pale block" width="1130" height="1600" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    </div>
+    <div class="work-text"><p>I had the pleasure of helping Mel prepare for his show <a href="https://www.davidnolangallery.com/artists/34-mel-kendrick/" target="_blank" rel="noopener">Tilt</a> at David Nolan Gallery. Before working with Mel, I had spent time building decks in Upstate NY. Working on the show was a process of unlearning the standards of structural carpentry: from pressure treated wood and laser levels to mahogany and chainsaws. This isn’t to say the precision of traditional carpentry was lost, but rather that we were chasing form instead of function: poetry vs. prose.</p><p>Working with Mel bolstered my confidence as a maker. Coming from <a href="https://workartfab.com/" target="_blank" rel="noopener">Workshop</a>, I was used to a way of working that was more standard, incremental, and supervised. Working with Mel still required precision, but I was more responsible for the decision making necessary to bring an idea into physical form. Those decisions were small, sometimes improvisational, sometimes creative, and they pushed me to trust myself.</p></div>
+  </section>
+  <section class="work" id="nick-cave" data-spy="nick-cave" aria-labelledby="h-nick-cave">
+    <h2 class="work-head" id="h-nick-cave" style="--r:-1deg"><span class="num">10</span><span class="label">nick cave</span></h2>
+    <div class="gallery">
+    <div class="row">
+      <figure class="shot" style="--a:0.7500">
+        <a class="shot-frame" href="images/nickcave-1.jpg" data-lightbox data-caption=""><img src="images/nickcave-1.jpg" alt="Cast metal figure of Amalgam standing in the shop" width="1200" height="1600" loading="lazy" decoding="async"></a>
+      </figure>
+      <figure class="shot" style="--a:0.7500">
+        <a class="shot-frame" href="images/nickcave-2.jpg" data-lightbox data-caption=""><img src="images/nickcave-2.jpg" alt="Second cast figure from Amalgam, rear view" width="1200" height="1600" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    </div>
+    <div class="work-text"><p>I really treasured my time working on <a href="https://www.meijergardens.org/nickcave/" target="_blank" rel="noopener">Amalgam</a> by Nick Cave. Firstly, it’s just so cool. It also tested me and the team at <a href="https://workartfab.com/" target="_blank" rel="noopener">Workshop</a>. We cast, assembled, and finished the twenty six foot sculpture from scratch, using the whole kitchen sink, from gantries to AR goggles. Due to the scale, almost every task necessitated close collaboration; the effort we put in mirrored the herculean aspirations of the work.</p></div>
+  </section>
+  <section class="work" id="christopher-wool" data-spy="christopher-wool" aria-labelledby="h-christopher-wool">
+    <h2 class="work-head" id="h-christopher-wool" style="--r:-3deg"><span class="num">11</span><span class="label">christopher wool</span></h2>
+    <div class="gallery">
+    <div class="row">
+      <figure class="shot" style="--a:1.3333">
+        <a class="shot-frame" href="images/wool-1.jpg" data-lightbox data-caption=""><img src="images/wool-1.jpg" alt="Steel components laid out on the shop floor" width="1600" height="1200" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    <div class="row">
+      <figure class="shot" style="--a:1.3333">
+        <a class="shot-frame" href="images/wool-2.jpg" data-lightbox data-caption=""><img src="images/wool-2.jpg" alt="Fabricators working on a section of the sculpture" width="1600" height="1200" loading="lazy" decoding="async"></a>
+      </figure>
+      <figure class="shot" style="--a:1.3333">
+        <a class="shot-frame" href="images/wool-3.jpg" data-lightbox data-caption=""><img src="images/wool-3.jpg" alt="Tangled steel and copper tubing mid-assembly" width="1600" height="1200" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    </div>
+    <div class="work-text"><p>SC-038 was one of my first big projects at <a href="https://workartfab.com/" target="_blank" rel="noopener">Workshop</a>. I cut my teeth welding upside down, sideways, and in body orientations that escape language. This project also introduced me to the use of AR in fabrication. Each segment of the sculpture could be oriented and attached according to the projection visible in real space through the goggles. Without this tool, the project would have required an unimaginable amount of measurement in three dimensions. I am also thankful to have worked with Joe Zito on this project; he became a mentor of mine and a good friend.</p></div>
+  </section>
+</main>
 
-  <a class="home-cow" href="index.html" aria-label="Home">
-    <img src="images/cow-logo-white.png" alt="">
-  </a>
+<dialog class="lightbox" aria-label="Image viewer">
+  <figure class="lightbox-figure"><img alt=""><figcaption></figcaption></figure>
+  <div class="lightbox-ui">
+    <button type="button" data-lb="prev" aria-label="Previous image">[&larr;]</button>
+    <span class="lightbox-count"></span>
+    <button type="button" data-lb="next" aria-label="Next image">[&rarr;]</button>
+    <button type="button" data-lb="close" aria-label="Close">[close]</button>
+  </div>
+</dialog>
 
-
-  <script>
-    /* Touch devices have no hover, so the tilt fires on tap and the link
-       follows once it finishes. Pointer devices keep the CSS :hover. */
-    (function () {
-      var cow = document.querySelector('.home-cow');
-      if (!cow || !window.matchMedia('(hover: none)').matches) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      cow.addEventListener('click', function (e) {
-        if (cow.dataset.going) return;
-        e.preventDefault();
-        cow.dataset.going = '1';
-        cow.classList.add('tapped');
-        setTimeout(function () { window.location.href = cow.href; }, 220);
-      });
-    })();
-  </script>
-
+<script src="js/main.js?v=26c4705a"></script>
 </body>
 </html>

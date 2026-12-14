@@ -1,37 +1,23 @@
-# jaspercurtis.com
+# jasper-curtis.com
 
-Static portfolio site. No build step, no dependencies — plain HTML, CSS, and
-self-hosted fonts.
+Jasper Curtis's portfolio: branding and design, photo, fabrication.
+
+Static site with no build step and no dependencies: plain HTML, one stylesheet
+(`css/style.css`), one script (`js/main.js`), a self-hosted font and a background
+video.
 
 ## Pages
 
 | File | |
 |---|---|
 | `index.html` | Home |
-| `work.html` | Work index → Branding and Design / Photo / Fabrication |
-| `branding.html` | Branding and Design → Underberg, My Map, Glyphics |
-| `photo.html` | Photo — Flowers, Targets, Find the Broken Bone |
-| `fabrication.html` | Fabrication landing |
-| `fabrication-projects.html` | Fabrication write-ups (Mel Kendrick, Nick Cave, Christopher Wool) |
-| `underberg.html` | Underberg marketing project |
-| `contact.html` | Contact — click the address to copy it |
-
-`images/` holds the photography, `fonts/` the self-hosted webfonts.
-
-## Deploying to GitHub Pages
-
-1. Create a repository and push these files to the root of the default branch.
-2. In the repo, go to **Settings → Pages**.
-3. Under **Source**, pick **Deploy from a branch**, choose your branch and the
-   `/ (root)` folder, then save.
-
-The site is live at `https://<username>.github.io/<repo>/` after a minute or so.
-
-For a custom domain, add it under Settings → Pages → Custom domain, and point a
-CNAME record at `<username>.github.io`.
-
-`.nojekyll` is included so GitHub serves every file as-is. Without it, Jekyll
-skips paths beginning with an underscore.
+| `work.html` | Every project, grouped |
+| `branding.html` | Branding and Design: My Map, Glyphics, Underberg |
+| `underberg.html` | Underberg marketing plan |
+| `photo.html` | Photo |
+| `fabrication.html` | Fabrication |
+| `fabrication-projects.html` | Redirects to `fabrication.html` (old links) |
+| `contact.html` | Contact: click the address to copy it |
 
 ## Viewing locally
 
@@ -41,17 +27,13 @@ Serve over HTTP rather than opening the files directly:
 
 Then visit <http://localhost:8000>.
 
-Opening a page as `file://` makes browsers treat the `@font-face` files as
-cross-origin and block them, so the script wordmarks on Branding and
-Underberg fall back to a generic face. Over HTTP they load correctly.
+## Publishing
+
+GitHub Pages serves the root of `main` at jasper-curtis.com (`CNAME`). Pushing to
+`main` publishes. `.nojekyll` makes GitHub serve every file as-is.
 
 ## Fonts
 
-Self-hosted so the site has no external dependencies. All are licensed under the
-SIL Open Font License 1.1; the license and its copyright notices are bundled in
-`fonts/OFL.txt`, which the license requires be distributed with the fonts.
-
-- Monsieur La Doulaise — Branding
-- UnifrakturMaguntia, Cormorant Garamond, Courier Prime — Underberg
-
-Everything else uses the system Helvetica Neue stack.
+UnifrakturMaguntia (the Underberg title) is self-hosted under the SIL Open Font
+License 1.1. The licence and copyright notice are in `fonts/OFL.txt`, which must be
+distributed with the font. Everything else uses Courier New.

@@ -1,216 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Branding and Design — Jasper Curtis</title>
+<meta name="description" content="branding and design work by Jasper Curtis.">
 <link rel="icon" href="images/cow-logo.png">
-<style>
-  /* Self-hosted (OFL) — no network dependency */
-  @font-face {
-    font-family: 'Cormorant Garamond';
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-    src: url('fonts/cormorant-garamond-400-italic-latin-ext.woff2') format('woff2');
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-  }
-  @font-face {
-    font-family: 'Cormorant Garamond';
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-    src: url('fonts/cormorant-garamond-400-italic-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-</style>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html, body {
-    min-height: 100%;
-    background: #f7ffff;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-
-  /* Positions are percentages of the 1440×1024 Figma frame */
-  .frame {
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  /* ── Red-bordered portrait ── */
-  .photo {
-    position: absolute;
-    left: 3.89%;   /* 56 / 1440  */
-    top: 6.35%;    /* 65 / 1024  */
-    width: 49.65%; /* 715 / 1440 */
-    height: 87.3%; /* 894 / 1024 */
-    border: 5px solid #f81010;
-    overflow: hidden;
-  }
-  .photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* ── Project list: label + italic wordmarks ── */
-  .projects {
-    position: absolute;
-    left: 59.10%;   /* 851 / 1440, the left edge Figma gives Band-Aid */
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: clamp(16px, 2.6vh, 30px);   /* label sits close to its list */
-  }
-  .project-list {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: clamp(30px, 5.2vh, 62px);   /* the links, well separated */
-  }
-  .projects-label {
-    font-size: clamp(17px, 1.6vw, 23px);
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    color: #000;
-  }
-  .project {
-    /* Figma sets Monsieur La Doulaise; swapped for Cormorant Garamond
-       italic, which keeps the calligraphic feel but reads at a glance */
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-style: italic;
-    font-size: clamp(34px, 4.1vw, 58px);
-    font-weight: 400;
-    line-height: 1.1;
-    color: #000;
-    white-space: nowrap;
-    /* a persistent rule under the whole word — the clearest "this is a
-       link" cue for a script face, and it clears the long descenders */
-    border-bottom: 1px solid #000;
-    padding-bottom: 0.06em;
-    text-decoration: none;
-  }
-  .project:hover { opacity: 0.55; }
-  .project:focus-visible { outline: 2px solid #f81010; outline-offset: 8px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .project { transition: opacity 0.2s ease; }
-  }
-
-  /* ── Cow head = home button, floats top-right ── */
-  /* Adaptive logo: white artwork + difference blending inverts it against
-     whatever sits behind, per pixel. Black over the white/off-white page,
-     white over dark imagery or type, recomputed live while scrolling. */
-  .home-cow {
-    mix-blend-mode: difference;
-    position: fixed;
-    top: 28px;
-    right: 32px;
-    z-index: 10;
-    display: block;
-    transition: transform 0.2s ease;
-  }
-  .home-cow img {
-    width: 50px;
-    height: auto;
-    display: block;
-  }
-  /* Where supported, threshold the backdrop inside the cow silhouette instead
-     of inverting it: gives true black/white rather than a complementary tint
-     over saturated colour. Falls back to the difference blend above. */
-  @supports ((backdrop-filter: invert(1)) or (-webkit-backdrop-filter: invert(1))) and (mask-image: url(x.png)) {
-    .home-cow { mix-blend-mode: normal; }
-    .home-cow img { visibility: hidden; }
-    .home-cow::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      -webkit-backdrop-filter: grayscale(1) contrast(2000%) invert(1);
-      backdrop-filter: grayscale(1) contrast(2000%) invert(1);
-      -webkit-mask: url(images/cow-logo-white.png) center / contain no-repeat;
-      mask: url(images/cow-logo-white.png) center / contain no-repeat;
-    }
-  }
-  .home-cow:hover,
-  .home-cow.tapped { transform: rotate(-8deg); }
-  .home-cow:focus-visible { outline: 2px solid #f81010; outline-offset: 4px; }
-
-  /* ── Mobile: stack the portrait over the wordmarks ── */
-  @media (max-width: 760px) {
-    .frame {
-      height: auto;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 32px;
-      padding: 88px 24px 48px;
-    }
-    .photo {
-      position: static;
-      width: min(78%, 340px);
-      height: auto;
-      aspect-ratio: 715 / 894;
-    }
-    .projects {
-      position: static;
-      transform: none;
-      align-items: center;
-      gap: 16px;
-    }
-    .project-list { align-items: center; gap: 28px; }
-    .project { font-size: clamp(38px, 12vw, 60px); }
-    .home-cow { top: 22px; right: 20px; }
-    .home-cow img { width: 34px; }
-  }
-</style>
+<link rel="stylesheet" href="css/style.css?v=5dbed177">
 </head>
-<body>
+<body class="inner">
+  <video class="stage-bg page-bg" poster="images/bg-poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true">
+    <source src="video/cosmic-web-background.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0"'>
+    <source src="video/cosmic-web-background.mp4" type='video/mp4; codecs="avc1.64002A"'>
+  </video>
 
-  <div class="frame">
-
-    <div class="photo">
-      <img src="images/bandaid-portrait.jpg" alt="Two people embracing, a bandage across one hand">
-    </div>
-
-    <div class="projects">
-      <p class="projects-label">Projects:</p>
-      <div class="project-list">
-        <a class="project" href="underberg.html">Underberg</a>
-        <a class="project" href="https://jazpure.github.io/my-map/#text">My Map</a>
-        <a class="project" href="https://glyphics.jasper-curtis.com/">Glyphics</a>
+<nav class="nav" aria-label="Main">
+  <a class="nav-name" href="index.html" aria-label="Jasper Curtis, home"><span class="name" aria-hidden="true"><span class="nl nl--d" style="--c:var(--ink-blue);--dy:0em;--r:-1deg;--g:0"></span><span class="nl" style="--c:var(--ink-red);--dy:-0.015em;--r:0deg">a</span><span class="nl nl--d" style="--c:var(--ink-yellow);--dy:0.012em;--r:-1.5deg;--g:1"></span><span class="nl" style="--c:var(--ink-blue);--dy:0em;--r:0deg">p</span><span class="nl nl--d" style="--c:var(--ink-red);--dy:-0.02em;--r:1deg;--g:2"></span><span class="nl nl--d" style="--c:var(--ink-blue);--dy:0em;--r:0deg;--g:4"></span><span class="nl nl--sp"></span><span class="nl" style="--c:var(--ink-red);--dy:0em;--r:-1deg">c</span><span class="nl nl--d" style="--c:var(--ink-yellow);--dy:0.015em;--r:0deg;--g:3"></span><span class="nl" style="--c:var(--ink-blue);--dy:-0.01em;--r:1deg">r</span><span class="nl nl--d" style="--c:var(--ink-red);--dy:0em;--r:1.5deg;--g:5"></span><span class="nl" style="--c:var(--ink-blue);--dy:-0.015em;--r:0deg">i</span><span class="nl nl--d" style="--c:var(--ink-yellow);--dy:0.01em;--r:-1deg;--g:1"></span></span></a>
+  <details class="nav-work" open>
+    <summary class="nav-work-toggle">work<span class="nav-work-sign" aria-hidden="true"></span></summary>
+    <div class="nav-work-body">
+      <div class="nav-group" style="--i:0">
+        <a class="nav-head is-section" href="branding.html" aria-current="page">branding and design</a>
+        <ol class="nav-list">
+          <li style="--dx:10px;--r:-5deg;--n:26px;--i:1"><a href="https://jazpure.github.io/my-map/#text" data-project="my-map" target="_blank" rel="noopener"><span class="num">1</span><span class="label">my map</span></a></li>
+          <li style="--dx:3px;--r:-2deg;--n:18px;--i:2"><a href="https://glyphics.jasper-curtis.com/" data-project="glyphics" target="_blank" rel="noopener"><span class="num">2</span><span class="label">glyphics</span></a></li>
+          <li style="--dx:15px;--r:1deg;--n:24px;--i:3"><a href="underberg.html" data-project="underberg"><span class="num">3</span><span class="label">underberg</span></a></li>
+        </ol>
       </div>
+      <div class="nav-group" style="--i:4">
+        <a class="nav-head" href="photo.html">photo</a>
+        <ol class="nav-list">
+          <li style="--dx:6px;--r:-5deg;--n:16px;--i:5"><a href="photo.html#flowers" data-project="flowers"><span class="num">4</span><span class="label">flowers</span></a></li>
+          <li style="--dx:18px;--r:2deg;--n:22px;--i:6"><a href="photo.html#targets" data-project="target-series"><span class="num">5</span><span class="label">target series</span></a></li>
+          <li style="--dx:1px;--r:-3deg;--n:26px;--i:7"><a href="photo.html#portraits" data-project="portraits"><span class="num">6</span><span class="label">portraits</span></a></li>
+          <li style="--dx:12px;--r:-3deg;--n:18px;--i:8"><a href="photo.html#broken-bone" data-project="broken-bone"><span class="num">7</span><span class="label">find the broken bone</span></a></li>
+        </ol>
+      </div>
+      <div class="nav-group" style="--i:9">
+        <a class="nav-head" href="fabrication.html">fabrication</a>
+        <ol class="nav-list">
+          <li style="--dx:8px;--r:3deg;--n:20px;--i:10"><a href="fabrication.html#kat-howard" data-project="kat-howard"><span class="num">8</span><span class="label">kat howard</span></a></li>
+          <li style="--dx:0px;--r:-3deg;--n:26px;--i:11"><a href="fabrication.html#mel-kendrick" data-project="mel-kendrick"><span class="num">9</span><span class="label">mel kendrick</span></a></li>
+          <li style="--dx:16px;--r:-1deg;--n:16px;--i:12"><a href="fabrication.html#nick-cave" data-project="nick-cave"><span class="num">10</span><span class="label">nick cave</span></a></li>
+          <li style="--dx:5px;--r:-3deg;--n:22px;--i:13"><a href="fabrication.html#christopher-wool" data-project="christopher-wool"><span class="num">11</span><span class="label">christopher wool</span></a></li>
+        </ol>
+      </div>
+      <a class="nav-all" href="work.html" style="--i:14">all work &rarr;</a>
     </div>
-
+  </details>
+  <script>if (matchMedia("(max-width: 760px)").matches) document.currentScript.previousElementSibling.open = false;</script>
+  <div class="nav-foot">
+    <a href="contact.html">contact</a>
+    <p class="nav-copy"><span class="copy-mark">&copy;</span>2026 jasper curtis</p>
   </div>
+</nav>
 
-  <a class="home-cow" href="index.html" aria-label="Home">
-    <img src="images/cow-logo-white.png" alt="">
-  </a>
+<main class="content">
+  <h1 class="page-title">branding and design</h1>
+  <div class="opener">
+    <figure class="shot" style="--a:0.8000">
+      <a class="shot-frame" href="images/bandaid-portrait.jpg" data-lightbox data-caption=""><img src="images/bandaid-portrait.jpg" alt="Two people embracing, a bandage across one hand" width="1200" height="1500" loading="eager" decoding="async"></a>
+    </figure>
+    <div class="opener-index">
+      <p class="opener-label">projects:</p>
+      <ol>
+        <li><a href="#my-map"><span class="num">1</span>my map</a></li>
+        <li><a href="#glyphics"><span class="num">2</span>glyphics</a></li>
+        <li><a href="#underberg"><span class="num">3</span>underberg</a></li>
+      </ol>
+    </div>
+  </div>
+  <section class="work" id="my-map" data-spy="my-map" aria-labelledby="h-my-map">
+    <h2 class="work-head" id="h-my-map" style="--r:-5deg"><span class="num">1</span><span class="label">my map</span></h2>
+    <div class="gallery">
+    <div class="row">
+      <figure class="shot" style="--a:1.3136">
+        <a class="shot-frame" href="images/my-map-2.jpg" data-lightbox data-caption=""><img src="images/my-map-2.jpg" alt="My Map: typewriter letters in red, blue and yellow drifting over a line map of Manhattan and Brooklyn" width="1600" height="1218" loading="lazy" decoding="async"></a>
+      </figure>
+      <figure class="shot" style="--a:1.7003">
+        <a class="shot-frame" href="images/my-map.jpg" data-lightbox data-caption=""><img src="images/my-map.jpg" alt="My Map: typewriter letters scattered over a line map of Manhattan and Brooklyn" width="1600" height="941" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    </div>
+    <p class="work-links"><a href="https://jazpure.github.io/my-map/#text" target="_blank" rel="noopener">jazpure.github.io/my-map ↗</a></p>
+  </section>
+  <section class="work" id="glyphics" data-spy="glyphics" aria-labelledby="h-glyphics">
+    <h2 class="work-head" id="h-glyphics" style="--r:-2deg"><span class="num">2</span><span class="label">glyphics</span></h2>
+    <div class="gallery">
+    <div class="row">
+      <figure class="shot" style="--a:1.6824">
+        <a class="shot-frame" href="images/glyphics.jpg" data-lightbox data-caption=""><img src="images/glyphics.jpg" alt="Glyphics: a grid of colourful geometric glyphs" width="1600" height="951" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    <div class="row">
+      <figure class="shot" style="--a:1.6824">
+        <a class="shot-frame" href="images/glyphics-2.jpg" data-lightbox data-caption=""><img src="images/glyphics-2.jpg" alt="Glyphics: a second grid of colourful geometric glyphs" width="1600" height="951" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+    </div>
+    <p class="work-links"><a href="https://glyphics.jasper-curtis.com/" target="_blank" rel="noopener">glyphics.jasper-curtis.com ↗</a></p>
+  </section>
+  <section class="work" id="underberg" data-spy="underberg" aria-labelledby="h-underberg">
+    <h2 class="work-head" id="h-underberg" style="--r:1deg"><span class="num">3</span><span class="label">underberg</span></h2>
+    <p class="blurb">Speculative marketing plan. A strategy for introducing the world&#x27;s great digestif to New York&#x27;s restaurant and bar scene.</p>
+    <div class="gallery">
+    <div class="row">
+      <figure class="shot" style="--a:0.7727;max-width:52%">
+        <a class="shot-frame" href="images/underberg-poster-01.jpg" data-lightbox data-caption="Poster 01"><img src="images/underberg-poster-01.jpg" alt="Underberg poster: two crumpled bottles above the logo, with the line &quot;your perfect dinner party with a twist at the end...&quot;" width="612" height="792" loading="lazy" decoding="async"></a>
+        <figcaption><span>Poster 01</span></figcaption>
+      </figure>
+    </div>
+    </div>
+    <p class="work-links"><a href="underberg.html">read the plan →</a></p>
+  </section>
+</main>
 
+<dialog class="lightbox" aria-label="Image viewer">
+  <figure class="lightbox-figure"><img alt=""><figcaption></figcaption></figure>
+  <div class="lightbox-ui">
+    <button type="button" data-lb="prev" aria-label="Previous image">[&larr;]</button>
+    <span class="lightbox-count"></span>
+    <button type="button" data-lb="next" aria-label="Next image">[&rarr;]</button>
+    <button type="button" data-lb="close" aria-label="Close">[close]</button>
+  </div>
+</dialog>
 
-  <script>
-    /* Touch devices have no hover, so the tilt fires on tap and the link
-       follows once it finishes. Pointer devices keep the CSS :hover. */
-    (function () {
-      var cow = document.querySelector('.home-cow');
-      if (!cow || !window.matchMedia('(hover: none)').matches) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      cow.addEventListener('click', function (e) {
-        if (cow.dataset.going) return;
-        e.preventDefault();
-        cow.dataset.going = '1';
-        cow.classList.add('tapped');
-        setTimeout(function () { window.location.href = cow.href; }, 220);
-      });
-    })();
-  </script>
-
+<script src="js/main.js?v=26c4705a"></script>
 </body>
 </html>
