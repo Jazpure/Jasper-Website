@@ -16,12 +16,17 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = window.matchMedia('(hover: hover)').matches;
 
-  /* Background video. When it can't play (iOS in Low Power Mode refuses to autoplay, and
-     draws a play button over it that does nothing here) or shouldn't (people who ask for
-     less motion), show its still frame as a plain image instead, and stop the download. */
+  /* Background video. iOS in Low Power Mode won't autoplay a <video>, and draws a play
+     button over it that does nothing here. Safari will still play the same file as an
+     <img> (it treats an MP4 there like a GIF), so swap to that: the still frame shows
+     straight away and the moving one takes over once it has loaded. Browsers that can't
+     show video in an <img> keep the still frame, and so does anyone who asks for less
+     motion. */
   var video = document.querySelector('video.stage-bg');
-  function stillFrame() {
+  function swapOut(animate) {
     if (!video || !video.parentNode) return;
+    var files = [video.currentSrc].concat([].map.call(video.querySelectorAll('source'), function (s) { return s.src; }))
+      .filter(function (f, i, all) { return f && all.indexOf(f) === i; });   // the one this browser chose first
     var img = document.createElement('img');
     img.className = video.className;
     img.src = video.getAttribute('poster');
@@ -31,15 +36,24 @@
     video.pause();
     while (video.firstChild) video.removeChild(video.firstChild);
     video.removeAttribute('src');
-    video.load();
+    video.load();                                  // stops the <video>'s own download
     video.parentNode.removeChild(video);
+    if (!animate) return;
+    (function next() {
+      var f = files.shift();
+      if (!f) return;
+      var probe = new Image();
+      probe.onload = function () { img.src = f; };
+      probe.onerror = next;
+      probe.src = f;
+    })();
   }
   if (video) {
-    if (reduce) stillFrame();
+    if (reduce) swapOut(false);
     else {
       var playing = video.play();
       if (playing && playing.catch) playing.catch(function (err) {
-        if (!err || err.name !== 'AbortError') stillFrame();   // blocked, or no playable file
+        if (!err || err.name !== 'AbortError') swapOut(true);   // autoplay refused, or no playable file
       });
     }
   }

@@ -52,11 +52,13 @@ repo. Two consequences:
   and the colours muted.
 - Background: a video of floating letters. The homepage scrolls it with the page;
   the other pages pin it to the window.
-  When it can't play (iOS Low Power Mode refuses to autoplay and shows a dead play
-  button) or for reduced motion, `js/main.js` swaps in its still frame as an image.
+  When it can't autoplay (iOS Low Power Mode shows a dead play button instead),
+  `js/main.js` swaps in the same MP4 as an `<img>`, which Safari plays like a GIF; the
+  still frame shows until it loads, and stays where a browser can't do that. Reduced
+  motion gets the still frame.
 - All type carries a hairline stroke in its own colour (`body * { -webkit-text-stroke-width }`),
   about a third heavier than Courier regular. Jasper asked for a bit bolder, not bold.
-- Branding opens on a thumbnail of each project (the Work page's tiles), not a photo.
+- Branding is a plain scroll of its projects: no opener photo or thumbnails (both tried).
 - Homepage hover labels sit in the margin beside each image (above it on phones).
 - Underberg keeps its old blackletter title in Underberg green.
 
