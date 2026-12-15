@@ -16,9 +16,33 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = window.matchMedia('(hover: hover)').matches;
 
-  /* Background video: hold on the poster for people who ask for less motion. */
-  var video = document.querySelector('.stage-bg');
-  if (video && reduce) { video.removeAttribute('autoplay'); video.pause(); }
+  /* Background video. When it can't play (iOS in Low Power Mode refuses to autoplay, and
+     draws a play button over it that does nothing here) or shouldn't (people who ask for
+     less motion), show its still frame as a plain image instead, and stop the download. */
+  var video = document.querySelector('video.stage-bg');
+  function stillFrame() {
+    if (!video || !video.parentNode) return;
+    var img = document.createElement('img');
+    img.className = video.className;
+    img.src = video.getAttribute('poster');
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    video.parentNode.insertBefore(img, video);
+    video.pause();
+    while (video.firstChild) video.removeChild(video.firstChild);
+    video.removeAttribute('src');
+    video.load();
+    video.parentNode.removeChild(video);
+  }
+  if (video) {
+    if (reduce) stillFrame();
+    else {
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function (err) {
+        if (!err || err.name !== 'AbortError') stillFrame();   // blocked, or no playable file
+      });
+    }
+  }
 
   /* Hovering an image lights its project in the nav, and the other way round. */
   var byProject = {};

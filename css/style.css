@@ -37,6 +37,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
+/* Courier New is a thin face. A hairline stroke in each line's own colour makes all the
+   type a touch heavier without going to bold, so it reads over the video. */
+body * { -webkit-text-stroke-width: .035em; }   /* about a third more ink; bold would be double */
 img { display: block; }
 
 /* ---------------------------------------------------------------- nav ---- */
@@ -225,6 +228,10 @@ a:focus-visible { outline: 1px dashed var(--ink); outline-offset: 2px; }
   margin: 0 auto;
   object-position: 50% 0;
 }
+/* iOS won't autoplay a video in Low Power Mode and draws a play button over it instead,
+   which does nothing here: never show it. (js/main.js then swaps in the still frame.) */
+.stage-bg::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.stage-bg::-webkit-media-controls { display: none !important; }
 /* the text on those pages gets the nav's halo, so the letters fade out around it */
 .inner .content { text-shadow: var(--halo); }
 
@@ -383,6 +390,7 @@ html.smooth { scroll-behavior: smooth; }   /* switched on after load, so #links 
 /* Underberg keeps the title it had on the old site: blackletter in Underberg green */
 .doc-top .work-head.work-head--ub { margin-bottom: 24px; }   /* room for the g's tail */
 .doc-top .work-head.work-head--ub .label {
+  -webkit-text-stroke-width: 0;   /* the blackletter stays as it was */
   font-family: "UnifrakturMaguntia", serif;
   font-size: clamp(60px, 8.4vw, 132px);
   line-height: .9;
@@ -434,8 +442,12 @@ html.smooth { scroll-behavior: smooth; }   /* switched on after load, so #links 
 }
 .shot .dim { color: rgb(20 20 20 / .55); white-space: nowrap; }
 
-/* ------------------------------------------- branding: opener + links ---- */
-/* echoes the old branding page: a portrait beside the list of projects */
+/* ---------------------------------------- section openers + links ---- */
+/* branding opens on a thumbnail of each project (the Work page's tiles); fabrication on
+   its shop photo beside the list of projects, as on the old site */
+.lead { margin-top: 34px; }
+.tiles.tiles--lead { grid-template-columns: repeat(var(--cols), 1fr); }
+.lead + .work { margin-top: 140px; }
 .opener { display: flex; gap: 28px; align-items: flex-end; margin-top: 34px; }
 .opener .shot { flex: none; width: 58%; }
 .opener-index { padding-bottom: 6px; text-transform: uppercase; }
@@ -689,6 +701,8 @@ html.smooth { scroll-behavior: smooth; }   /* switched on after load, so #links 
   .opener { flex-direction: column; align-items: flex-start; gap: 18px; }
   .opener .shot { width: 100%; }
   .opener + .work { margin-top: 90px; }
+  .lead { margin-top: 22px; }
+  .lead + .work { margin-top: 80px; }
   .page-intro { margin-top: 28px; }
   .page-intro p { font-size: 14px; }
   .page-intro + .work { margin-top: 80px; }
@@ -696,6 +710,7 @@ html.smooth { scroll-behavior: smooth; }   /* switched on after load, so #links 
   .doc-section { margin-top: 64px; }
   .metrics td:last-child { width: 38%; }
   .tiles { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
+  .tiles.tiles--lead { grid-template-columns: repeat(var(--cols), 1fr); gap: 0 10px; }
   .contact-photo { margin-top: 48px; }
 }
 
